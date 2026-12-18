@@ -1,0 +1,1354 @@
+:root {
+    --hero-gap: 9%;                    /* فاصله‌ی متن و عکس از کنار صفحه؛ تو صفحه‌های کوچیک‌تر/بزرگ‌تر عوض میشه */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #f8fafc;
+    background:
+        radial-gradient(circle at 80% 30%, rgba(124, 58, 237, 0.18), transparent 32%),
+        radial-gradient(circle at 15% 80%, rgba(14, 165, 233, 0.15), transparent 35%),
+        linear-gradient(135deg, #080d1a 0%, #101a2d 50%, #111827 100%);
+    background-attachment: fixed;
+}
+
+/* Decorative background lights */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::before {
+    background: #2563eb;
+    top: 10%;
+    left: -120px;
+}
+
+body::after {
+    background: #9333ea;
+    right: -120px;
+    bottom: 5%;
+}
+
+body > .nav {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    width: fit-content;
+    max-width: calc(100% - 32px);
+    margin: 0;
+    padding: 5px 25px;
+    border-radius: 20px;
+    background: rgba(15, 23, 42, 0.55);              /* [UX] قبلاً تو حالت تاریک پس‌زمینه نداشت */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+body > .nav > .nav-underline {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+}
+
+.nav-underline .nav-link {
+    position: relative;
+    padding: 13px 16px;
+    color: #cbd5e1;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    border-bottom: 2px solid transparent;
+    transition:
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.nav-underline .nav-link:hover {
+    color: #60a5fa;
+    border-bottom-color: #60a5fa;
+    transform: translateY(-2px);
+}
+
+.nav-underline .nav-link.active {
+    color: #60a5fa;
+    border-bottom-color: #60a5fa;
+}
+.sun-icon{
+    color: yellow;
+    display: flex;
+    transition: 0.5s;
+}
+.moon-icon{
+    color: rgb(10, 62, 95);
+    display: flex;
+    transition: 0.5s;
+}
+
+.fa:hover{
+    scale: 1.2;
+}
+.fa:active{
+    transform: translateY(2px);
+}
+.mode{
+    display: contents;
+}
+
+/* [SPACING] دکمه‌ی حالت روشن/تاریک از لینک‌های منو فاصله داشته باشه (تو همه‌ی اندازه‌ها) */
+.nav-underline .nav-item:has(> #screen-mode) {
+    display: flex;
+    align-items: center;
+    margin-inline-start: 18px;
+}
+
+/* ================= HERO ================= */
+
+.parag {
+    position: relative;
+    z-index: 2;
+    width: 54%;                        /* [RESPONSIVE] قبلاً 58% بود و تو لپ‌تاپ‌های کوچیک با عکس روی هم می‌افتاد */
+    padding: 110px 0 100px 0;
+    padding-inline-start: var(--hero-gap);
+    animation: textAppear 1s ease both;
+}
+
+.parag h2 {
+    color: #cbd5e1;
+    font-size: clamp(19px, 2vw, 26px);
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.parag h1 {
+    margin: 8px 0;
+    color: #f8fafc;
+    font-size: clamp(48px, 6vw, 78px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: 2px;
+    text-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+}
+
+.language-switch{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-inline-start: 14px;         /* [SPACING] فاصله از دکمه‌ی حالت و لینک‌ها */
+}
+.language-switch button {
+    background: transparent;
+    color: inherit;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.language-switch button.active {
+    background: #7c5cff;
+    color: white;
+    border-color: #7c5cff;
+}
+
+.language-switch button:hover {
+    opacity: 0.8;
+}
+
+/* First text color */
+
+.spn1 {
+    color: #94a3b8;
+}
+
+/* Animated job title */
+
+.typing {
+    display: inline-block;
+    color: #60a5fa;
+    font-weight: 700;
+    text-shadow: 0 0 15px rgba(96, 165, 250, 0.2);
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 5px rgba(96, 165, 250, 0.3);
+    }
+    to {
+        text-shadow:
+            0 0 10px rgba(96, 165, 250, 0.6),
+            0 0 25px rgba(59, 130, 246, 0.4);
+    }
+}
+
+.div-pic {
+    position: absolute;
+    top: 175px;
+    inset-inline-end: var(--hero-gap);
+    width: clamp(290px, 34vw, 450px);  /* [RESPONSIVE] عکس با عرض صفحه کوچیک و بزرگ میشه */
+    height: clamp(290px, 34vw, 450px);
+    padding: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #60a5fa, #8b5cf6, #22d3ee, #60a5fa);
+    box-shadow:
+        0 0 18px rgba(96, 165, 250, 0.35),
+        0 0 45px rgba(139, 92, 246, 0.2);
+    isolation: isolate;
+    animation: imageAppear 1s ease 0.2s both;
+}
+
+/* Image itself */
+
+.picture {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #111c2c;
+}
+
+.picture img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease;
+}
+
+.div-pic:hover .picture img {
+    transform: scale(1.06);
+}
+
+.div-pic::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: calc(100% + 40px);          /* [RESPONSIVE] حلقه همیشه نسبت به اندازه‌ی عکس */
+    height: calc(100% + 40px);
+    border: 2px dashed rgba(96, 165, 250, 0.85);
+    border-radius: 50%;
+    animation: rotateCircle 25s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes rotateCircle {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+@keyframes navAppear {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes textAppear {
+    from { opacity: 0; transform: translateX(-35px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes imageAppear {
+    from { opacity: 0; transform: translateX(35px) scale(0.94); }
+    to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+.small-bio{
+    margin-inline-start: calc(var(--hero-gap) - 8px);   /* هم‌تراز با متن بالا، تو هر عرضی */
+    display: flex;
+    margin-top: -100px;
+}
+.bio-item{
+    padding: 8px;
+}
+.fa-solid{
+    color: #60a5fa;
+}
+.info-icon .fa-solid{
+    color: inherit;                    /* [FIX] رنگ‌های .study / .university / .nationality واقعاً اعمال بشن */
+}
+
+.btn1{
+    display: inline-block;
+    cursor: pointer;
+    border: none;
+    padding: 12px 22px;                /* [UX] بزرگ‌تر برای لمس راحت‌تر */
+    margin-top: 13px;
+    border-radius: 11px;
+    background-color: #60a5fa;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-inline-start: var(--hero-gap);
+    text-shadow: 0 0 15px rgba(96, 165, 250, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;   /* [UX] قبلاً 1s بود و کند حس میشد */
+}
+.btn1:hover{
+    color: white;
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 10px 25px rgba(96, 165, 250, 0.35);
+}
+
+/* دکمه‌ی دوم (تماس با من) */
+.btn2{
+    display: inline-block;
+    margin-top: 13px;
+    margin-inline-start: 12px;
+    padding: 11px 22px;
+    border: 1px solid rgba(96, 165, 250, 0.6);
+    border-radius: 11px;
+    background: transparent;
+    color: #60a5fa;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+.btn2:hover{
+    color: #93c5fd;
+    background: rgba(96, 165, 250, 0.15);
+    transform: translateY(-3px);
+}
+
+/* type kardan typing */
+.typing::after{
+    content: '|';
+    margin-inline-start: 2px;
+    font-weight: 300;
+    animation: blink 0.8s step-end infinite;
+}
+@keyframes blink {
+    50%{
+        opacity: 0;
+    }
+}
+
+.skill-moving{
+    margin-top: 20px;
+    width: 100%;
+    overflow: hidden;
+    direction: ltr;                    /* نوار متحرک همیشه چپ‌به‌راست */
+}
+.skill-btn{
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 12px 35px;
+    border: 1px solid rgba(96, 165, 250, 0.4);
+    border-radius: 12px;
+    background: rgba(96, 165, 250, 0.12);
+    color: #60a5fa;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.moving{
+    display: flex;
+    width: max-content;
+    gap: 25px;
+    animation: moveRight 12s linear infinite;
+}
+@keyframes moveRight {
+    from{ transform: translateX(-100%); }
+    to{   transform: translateX(100vw); }
+}
+
+.skill-moving:hover .moving{
+    animation-play-state: paused;      /* [UX] با هاور متوقف بشه */
+}
+
+.bio{
+    margin-top: 50px;
+    width: 100%;
+    height: 500px;
+    background-color: #2563eb;
+}
+
+/* ================= ABOUT ================= */
+
+.about{
+    margin-inline-start: 110px;
+    font-weight: bold;
+    margin-top: 100px;
+}
+.spn-blue{
+    color: #60a5f9;
+    font-weight: bold;
+    padding: 5px;
+}
+
+/* [FIX] width:100% و height:20% باعث بیرون‌زدگی و بریدگی می‌شدن */
+.row{
+    margin-top: 10px;
+    width: auto;
+    height: auto;
+}
+.col-6{
+    border-radius: 35px;
+}
+
+.about-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.info-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+    height: 100%;
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                background 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(96, 165, 250, 0.6);
+}
+.fa-instagram {
+    color: #E1306C;
+    font-size: 24px;
+}
+.info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    font-size: 23px;
+}
+
+.study {
+    color: #60a5fa;
+    background: rgba(96, 165, 250, 0.13);
+}
+.university {
+    color: #c084fc;
+    background: rgba(192, 132, 252, 0.13);
+}
+.nationality {
+    color: #34d399;
+    background: rgba(52, 211, 153, 0.13);
+}
+.address {
+    background: rgba(193, 192, 189, 0.13);
+}
+
+.info-content {
+    min-width: 0;
+}
+
+.info-content h6 {
+    margin: 0 0 9px;
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.info-content p {
+    margin: 0;
+    color: #f1f5f9;
+    font-size: 16px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+/* ba scroll kardan narm tar bashe item ha */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s ease, transform 0.8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================= SKILLS ================= */
+
+h2.about.skills-title {
+    margin-top: clamp(70px, 12vh, 130px);
+    margin-bottom: 0;
+}
+
+/* وقتی از منو کلیک میشه، عنوان زیر نوار ثابت نره */
+#about,
+#skills,
+#projects,
+#contact {
+    scroll-margin-top: 90px;
+}
+
+.skills-section {
+    width: 100%;
+    max-width: 1200px;
+    margin: 20px auto 80px;
+    padding: 20px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.skills-section .row {
+    margin-top: 0;
+    height: auto;
+}
+
+.skill-glass {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 42px 38px;
+    box-sizing: border-box;
+    overflow: visible;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+}
+
+.skill-item {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 34px;
+    box-sizing: border-box;
+}
+
+.skill-item:last-child {
+    margin-bottom: 0;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 12px;
+    color: #e2e8f0;
+    font-size: 16px;
+}
+
+.skills-section .progress {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 10px;
+    padding: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+    background: rgba(148, 163, 184, 0.18);
+    border-radius: 20px;
+}
+
+.skills-section .progress .progress-bar {
+    display: block;
+    width: 0;                          /* JS مقدار واقعی رو میذاره */
+    max-width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #3b82f6, #a78bfa);
+    transition: width 1.5s ease;
+}
+
+/* ================= ACCESSIBILITY ================= */
+
+/* [UX] کاربرانی که با کیبورد کار می‌کنن بفهمن الان روی چی هستن */
+:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 3px;
+}
+
+.skip-link {
+    position: fixed;
+    top: -70px;
+    inset-inline-start: 16px;
+    z-index: 2000;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: #60a5fa;
+    color: #0b1220;
+    font-weight: 700;
+    text-decoration: none;
+    transition: top 0.2s ease;
+}
+.skip-link:focus {
+    top: 12px;
+}
+
+/* ایمیل داخل کارت About */
+.info-content p a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+.info-content p a:hover {
+    color: #60a5fa;
+    text-decoration: underline;
+}
+
+/* ================= PROJECTS ================= */
+
+h2.about.projects-title {
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 100%;
+    padding: 26px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                background 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(96, 165, 250, 0.6);
+}
+
+.project-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    font-size: 21px;
+    color: #60a5fa;
+    background: rgba(96, 165, 250, 0.13);
+}
+
+.project-icon .fa-solid {
+    color: inherit;
+}
+
+.project-card h3 {
+    margin: 0;
+    color: #f1f5f9;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.project-card p {
+    flex-grow: 1;                      /* کارت‌ها هم‌قد بشن و لینک‌ها هم‌تراز بمونن */
+    margin: 0;
+    color: #94a3b8;
+    font-size: 14.5px;
+    line-height: 1.7;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.project-tags li {
+    padding: 4px 12px;
+    color: #60a5fa;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(96, 165, 250, 0.12);
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    border-radius: 999px;
+}
+
+.project-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease, gap 0.3s ease;
+}
+
+.project-links a:hover {
+    gap: 12px;
+    color: #60a5fa;
+}
+
+.project-links .fa-solid {
+    color: inherit;
+    font-size: 12px;
+}
+
+/* ================= FOOTER / CONTACT ================= */
+
+.site-footer {
+    margin-top: 40px;
+    padding: 70px 24px 40px;
+    text-align: center;
+    border-top: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.site-footer h2 {
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 800;
+}
+
+.site-footer p {
+    max-width: 520px;
+    margin: 12px auto 24px;
+    color: #94a3b8;
+}
+
+.site-footer .btn1 {
+    margin: 0;
+}
+
+.site-footer .copy {
+    margin: 40px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* ================= BACK TO TOP ================= */
+
+.to-top {
+    position: fixed;
+    bottom: 22px;
+    inset-inline-end: 22px;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(96, 165, 250, 0.5);
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.7);
+    color: #60a5fa;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.3s ease, transform 0.3s ease,
+                visibility 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.to-top:hover {
+    background: #60a5fa;
+    color: #0b1220;
+}
+
+.to-top .fa-solid {
+    color: inherit;
+}
+
+/* ================= LIGHT MODE ================= */
+
+body.light {
+    color: #1e293b;
+    background:
+        radial-gradient(circle at 80% 30%, rgba(124, 58, 237, 0.12), transparent 32%),
+        radial-gradient(circle at 15% 80%, rgba(14, 165, 233, 0.15), transparent 35%),
+        linear-gradient(135deg, #f8fafc 0%, #eaf2ff 50%, #f1f5f9 100%);
+    background-attachment: fixed;
+}
+
+body.light::before {
+    background: #60a5fa;
+    opacity: 0.2;
+}
+
+body.light::after {
+    background: #a78bfa;
+    opacity: 0.2;
+}
+
+body.light > .nav {
+    background: rgba(255, 255, 255, 0.55);
+    border-color: rgba(15, 23, 42, 0.1);
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+}
+
+body.light .nav-underline .nav-link {
+    color: #475569;
+}
+
+body.light .nav-underline .nav-link:hover,
+body.light .nav-underline .nav-link.active {
+    color: #2563eb;
+    border-bottom-color: #2563eb;
+}
+
+body.light .parag h1 {
+    color: #0f172a;
+    text-shadow: none;
+}
+
+body.light .parag h2 {
+    color: #475569;
+}
+
+body.light .spn1 {
+    color: #64748b;
+}
+body.light .spn2 {
+    color: #2563eb;
+    text-shadow: none;
+}
+body.light .info-content p {
+    color: #0d0331;
+}
+
+body.light .picture {
+    background: #e2e8f0;
+}
+
+body.light .small-bio {
+    color: #334155;
+}
+body.light h6{
+    color: #041f65;
+}
+
+body.light .fa-solid {
+    color: #2563eb;
+}
+
+body.light .btn1 {
+    background-color: #2563eb;
+    color: white;
+}
+body.light .info-card{
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    box-shadow: 0 8px 32px rgba(59, 130, 246, 0.08);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+}
+body.light .fa-solid{
+    color: black;
+}
+body.light .skill-info{
+    color: black;
+}
+body.light .skill-glass {
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    box-shadow: 0 8px 32px rgba(59, 130, 246, 0.08);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+}
+body.light .skills-section .progress {
+    background: rgba(15, 23, 42, 0.12);
+}
+
+/* --- حالت روشن: کامپوننت‌های جدید --- */
+body.light .info-icon .fa-solid,
+body.light .project-icon .fa-solid,
+body.light .project-links .fa-solid,
+body.light .to-top .fa-solid {
+    color: inherit;
+}
+
+body.light .project-card {
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    box-shadow: 0 8px 32px rgba(59, 130, 246, 0.08);
+}
+
+body.light .project-card:hover {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(37, 99, 235, 0.5);
+}
+
+body.light .project-icon {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.1);
+}
+
+body.light .project-card h3 {
+    color: #0f172a;
+}
+
+body.light .project-card p {
+    color: #475569;
+}
+
+body.light .project-tags li {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.08);
+    border-color: rgba(37, 99, 235, 0.25);
+}
+
+body.light .project-links a {
+    color: #334155;
+}
+
+body.light .project-links a:hover {
+    color: #2563eb;
+}
+
+body.light .btn2 {
+    color: #2563eb;
+    border-color: rgba(37, 99, 235, 0.6);
+}
+
+body.light .btn2:hover {
+    color: #1d4ed8;
+    background: rgba(37, 99, 235, 0.1);
+}
+
+body.light .info-content p a:hover {
+    color: #2563eb;
+}
+
+body.light .site-footer {
+    border-top-color: rgba(15, 23, 42, 0.1);
+}
+
+body.light .site-footer p {
+    color: #475569;
+}
+
+body.light .site-footer .copy {
+    color: #64748b;
+}
+
+body.light .to-top {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: rgba(37, 99, 235, 0.5);
+    color: #2563eb;
+}
+
+body.light .to-top:hover {
+    background: #2563eb;
+    color: #fff;
+}
+
+body.light :focus-visible {
+    outline-color: #2563eb;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* صفحه‌ی خیلی بزرگ (مانیتور 27 اینچ، 4K) */
+@media (min-width: 1700px) {
+    :root {
+        --hero-gap: 12%;
+    }
+
+    .about {
+        margin-inline-start: 12%;
+    }
+}
+
+/* Laptop کوچک (تا 1100px) */
+@media (max-width: 1100px) {
+    :root {
+        --hero-gap: 5%;
+    }
+
+    .div-pic {
+        top: 190px;
+    }
+
+    .parag h1 {
+        font-size: clamp(43px, 5.5vw, 62px);
+    }
+
+    .about {
+        margin-inline-start: 60px;
+    }
+}
+
+/* Tablet (تا 991px) */
+@media (max-width: 991px) {
+    .about {
+        margin-inline-start: 40px;
+    }
+
+    .skills-section {
+        max-width: 760px;
+    }
+
+    .skill-glass {
+        padding: 32px 26px;
+    }
+
+    .skill-item {
+        margin-bottom: 28px;
+    }
+}
+
+/* [RESPONSIVE] از 900px به پایین، متن و عکس زیر هم میان (قبلاً 768 بود و بین 768 تا 900 عکس و متن روی هم می‌افتادن) */
+@media (max-width: 900px) {
+    .parag {
+        width: 100%;
+        padding: 55px 24px 25px;
+        text-align: center;
+    }
+
+    .parag h2 {
+        font-size: 19px;
+    }
+
+    .parag h1 {
+        font-size: clamp(42px, 10vw, 65px);
+        letter-spacing: 1px;
+    }
+
+    .div-pic {
+        position: relative;
+        top: auto;
+        inset-inline-end: auto;
+        width: clamp(200px, 55vw, 340px);
+        height: clamp(200px, 55vw, 340px);
+        margin: 25px auto 65px;
+    }
+
+    .div-pic::after {
+        width: calc(100% + 28px);
+        height: calc(100% + 28px);
+    }
+
+    .small-bio {
+        margin: 0;
+        padding: 0 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .button {
+        text-align: center;
+    }
+
+    .btn1 {
+        margin-inline-start: 0;
+    }
+}
+
+/* Tablet عمودی / موبایل بزرگ (تا 768px) */
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll;
+    }
+
+    body > .nav {
+        width: calc(100% - 24px);
+        max-width: 500px;
+        padding: 5px 8px;
+        margin-top: 12px;
+        border-radius: 15px;
+    }
+
+    body > .nav > .nav-underline {
+        gap: 0;
+        flex-wrap: wrap;
+    }
+
+    .nav-underline .nav-link {
+        padding: 12px 10px;
+        font-size: 11px;
+        letter-spacing: 0.5px;
+    }
+
+    .nav-underline .nav-item:has(> #screen-mode) {
+        margin-inline-start: 14px;
+    }
+
+    .language-switch {
+        margin-inline-start: 12px;
+    }
+
+    /* About / Skills */
+    .about {
+        margin-left: 24px;
+        margin-right: 24px;
+        margin-top: 70px;
+        font-size: 30px;
+    }
+
+    h2.about.skills-title {
+        margin-top: 60px;
+    }
+
+    .about-container {
+        padding: 12px;
+        margin: 20px auto;
+    }
+
+    .skills-section {
+        max-width: 560px;              /* یک ستون، وسط‌چین */
+        padding: 12px;
+        margin: 15px auto 60px;
+    }
+
+    .skill-glass {
+        padding: 28px 22px;
+    }
+
+    .skill-btn {
+        padding: 10px 24px;
+        font-size: 14px;
+    }
+}
+
+/* Mobile (تا 576px) */
+@media (max-width: 576px) {
+    /* [RESPONSIVE] منو تو یک خط جا بشه */
+    .nav-underline .nav-link {
+        padding: 10px 7px;
+        font-size: 10.5px;
+    }
+
+    .nav-underline .nav-item:has(> #screen-mode) {
+        margin-inline-start: 10px;
+    }
+
+    .language-switch {
+        gap: 4px;
+        margin-inline-start: 8px;
+    }
+
+    .language-switch button {
+        padding: 3px 8px;
+        font-size: 11px;
+    }
+
+    .about {
+        margin-left: 16px;
+        margin-right: 16px;
+        font-size: 26px;
+    }
+
+    .about-container {
+        padding: 10px;
+    }
+
+    .info-card {
+        padding: 18px;
+        gap: 14px;
+    }
+
+    .info-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 20px;
+    }
+
+    .info-content p {
+        font-size: 14px;
+    }
+
+    .skills-section {
+        padding: 10px;
+    }
+
+    .skill-glass {
+        padding: 24px 18px;
+        border-radius: 18px;
+    }
+
+    .skill-info {
+        font-size: 15px;
+    }
+
+    .skill-item {
+        margin-bottom: 24px;
+    }
+
+    .skills-section .progress {
+        height: 9px;
+    }
+}
+
+/* Mobile کوچک (تا 380px) */
+@media (max-width: 380px) {
+    .nav-underline .nav-link {
+        padding: 9px 5px;
+        font-size: 10px;
+    }
+
+    .language-switch button {
+        padding: 3px 6px;
+        font-size: 10px;
+    }
+
+    .nav-underline .nav-item:has(> #screen-mode) {
+        margin-inline-start: 8px;
+    }
+
+    .language-switch {
+        margin-inline-start: 6px;
+    }
+
+    .parag {
+        padding-top: 60px;             /* اگه منو دو خطی شد، روی متن نیفته */
+    }
+
+    .parag h1 {
+        font-size: 39px;
+    }
+
+    .parag h2 {
+        font-size: 16px;
+    }
+
+    .bio-item {
+        font-size: 13px;
+    }
+
+    .skill-glass {
+        padding: 22px 14px;
+    }
+
+    .skill-info {
+        font-size: 14px;
+    }
+}
+
+/* گوشی افقی (landscape): ارتفاع کم */
+@media (max-height: 500px) and (orientation: landscape) {
+    body > .nav {
+        top: 6px;
+    }
+
+    .parag {
+        padding-top: 40px;
+    }
+}
+
+/* --- رسپانسیو: کامپوننت‌های جدید --- */
+@media (max-width: 576px) {
+    .project-card {
+        padding: 22px 20px;
+    }
+
+    .site-footer {
+        padding: 56px 20px 32px;
+    }
+
+    .to-top {
+        width: 42px;
+        height: 42px;
+        bottom: 16px;
+        inset-inline-end: 16px;
+    }
+}
+
+/* ================= PERSIAN (FA) ================= */
+
+/* فونت فارسی */
+html[lang="fa"] body,
+html[lang="fa"] button {
+    font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* letter-spacing حروف فارسی رو از هم جدا می‌کنه؛ پس توی فارسی صفر */
+html[lang="fa"] body * {
+    letter-spacing: 0 !important;
+}
+
+/* خط‌های فارسی ارتفاع بیشتری می‌خوان */
+html[lang="fa"] .parag h1 {
+    line-height: 1.4;
+}
+
+html[lang="fa"] .parag p {
+    line-height: 2;
+}
+
+/* ایمیل و اینستاگرام چپ‌به‌راست هستن، ولی کنار راست کارت بچسبن */
+html[lang="fa"] .info-content p[dir="ltr"] {
+    text-align: right;
+}
+
+/* فلش «مشاهده پروژه» تو فارسی به سمت چپ باشه */
+html[dir="rtl"] .project-links .fa-arrow-right {
+    transform: scaleX(-1);
+}
+
+/* حروف فارسی تو یک اندازه‌ی یکسان کوچیک‌تر دیده میشن؛ پس منو کمی بزرگ‌تر */
+html[lang="fa"] .nav-underline .nav-link {
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    html[lang="fa"] .nav-underline .nav-link {
+        font-size: 12.5px;
+    }
+}
+
+@media (max-width: 380px) {
+    html[lang="fa"] .nav-underline .nav-link {
+        font-size: 11.5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
